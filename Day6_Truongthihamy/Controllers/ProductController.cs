@@ -7,9 +7,11 @@ using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using Day6_Truongthihamy.Data;
 using Day6_Truongthihamy.Models;
+using Microsoft.AspNetCore.Authorization;
 
 namespace Day6_Truongthihamy.Controllers
 {
+    [Authorize]
     public class ProductController : Controller
     {
         private readonly Day6_TruongthihamyContext _context;
@@ -44,16 +46,16 @@ namespace Day6_Truongthihamy.Controllers
         }
 
         // GET: Product/Create
+        [Authorize(Roles = "Admin")]
         public IActionResult Create()
         {
             return View();
         }
 
         // POST: Product/Create
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Create([Bind("Id,Name,Price,Description")] Product product)
         {
             if (ModelState.IsValid)
@@ -66,6 +68,7 @@ namespace Day6_Truongthihamy.Controllers
         }
 
         // GET: Product/Edit/5
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
@@ -82,10 +85,9 @@ namespace Day6_Truongthihamy.Controllers
         }
 
         // POST: Product/Edit/5
-        // To protect from overposting attacks, enable the specific properties you want to bind to.
-        // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Edit(int id, [Bind("Id,Name,Price,Description")] Product product)
         {
             if (id != product.Id)
@@ -117,6 +119,7 @@ namespace Day6_Truongthihamy.Controllers
         }
 
         // GET: Product/Delete/5
+        [Authorize(Roles = "Admin")] 
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
@@ -135,6 +138,7 @@ namespace Day6_Truongthihamy.Controllers
         }
 
         // POST: Product/Delete/5
+        [Authorize(Roles = "Admin")]
         [HttpPost, ActionName("Delete")]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
